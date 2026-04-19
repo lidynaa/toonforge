@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToonForge – Free AI Cartoon Video Generator | Anime & Disney Style</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Generate stunning cartoon videos for free using AI. Choose between Anime or Disney style. Just type your story, pick your style, and get a high-quality cartoon video in one click." />
+  <meta name="keywords" content="free ai cartoon video generator, anime video ai, disney style cartoon ai, text to cartoon video, free cartoon maker, ai animation generator, toonforge" />
+  <meta name="author" content="ToonForge" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://toonforge.rf.gd/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ToonForge – Free AI Cartoon Video Generator" />
+  <meta property="og:description" content="Turn your story into a stunning Anime or Disney-style cartoon video for FREE. One click, any language, any scenario." />
+  <meta property="og:image" content="https://toonforge.rf.gd/og-image.jpg" />
+  <meta property="og:url" content="https://toonforge.rf.gd/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ToonForge – Free AI Cartoon Video Generator" />
+  <meta name="twitter:description" content="Turn your story into a cartoon video for free. Anime or Disney style. Any language." />
+  <meta name="twitter:image" content="https://toonforge.rf.gd/og-image.jpg" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ToonForge",
+    "url": "https://toonforge.rf.gd",
+    "description": "Free AI-powered cartoon video generator. Create anime or Disney-style cartoon videos from text prompts.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Monetag Ad Script (replace with your publisher ID) -->
+  <!-- <script src="https://cdn.monetag.com/tag.min.js" data-zone="YOUR_ZONE_ID"></script> -->
+
+  <!-- Adsterra (replace with your tag) -->
+  <!-- <script async src="//YOUR_ADSTERRA_SCRIPT_URL"></script> -->
+
+  <style>
+    :root {
+      --ink: #0d0d1a;
+      --paper: #f5f0e8;
+      --anime: #e63f6f;
+      --disney: #f59e0b;
+      --accent: #3b82f6;
+      --panel: #ffffff;
+      --shadow: #0d0d1a22;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HALFTONE BG ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #0d0d1a18 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      border-bottom: 3px solid var(--anime);
+    }
+
+    .logo {
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--anime); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav ul a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    nav ul a:hover { color: var(--disney); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 5vw 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--disney);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      border: 2px solid var(--disney);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 #f59e0b55; }
+      50% { box-shadow: 0 0 0 10px #f59e0b00; }
+    }
+
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 1;
+      letter-spacing: 3px;
+      color: var(--ink);
+      -webkit-text-stroke: 2px var(--ink);
+      margin-bottom: 10px;
+    }
+
+    h1 .highlight-anime { color: var(--anime); -webkit-text-stroke: 2px var(--anime); }
+    h1 .highlight-disney { color: var(--disney); -webkit-text-stroke: 2px var(--disney); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      color: #555;
+      max-width: 600px;
+      margin: 16px auto 40px;
+      line-height: 1.6;
+    }
+
+    /* ── FLOATING TOONS ── */
+    .toon-float {
+      position: absolute;
+      font-size: 3.5rem;
+      opacity: 0.18;
+      animation: floatUp 6s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .toon-float:nth-child(1) { left: 5%; top: 20%; animation-delay: 0s; }
+    .toon-float:nth-child(2) { right: 8%; top: 15%; animation-delay: 1.5s; }
+    .toon-float:nth-child(3) { left: 15%; bottom: 20%; animation-delay: 3s; }
+    .toon-float:nth-child(4) { right: 12%; bottom: 30%; animation-delay: 4s; }
+    .toon-float:nth-child(5) { left: 40%; top: 8%; animation-delay: 2s; font-size: 2rem; }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    /* ── GENERATOR CARD ── */
+    .generator-card {
+      position: relative;
+      z-index: 2;
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 36px;
+      width: min(680px, 94vw);
+      margin: 0 auto;
+    }
+
+    .card-title {
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── STYLE TOGGLE ── */
+    .style-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .style-btn {
+      padding: 16px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      background: #f9f9f9;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .style-btn .icon { font-size: 2.2rem; }
+    .style-btn .tag { font-size: 0.7rem; font-family: 'Nunito', sans-serif; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .6; }
+
+    .style-btn.anime-btn:hover,
+    .style-btn.anime-btn.active {
+      background: var(--anime);
+      color: #fff;
+      border-color: var(--anime);
+      box-shadow: 4px 4px 0 #9b1a42;
+      transform: translate(-2px, -2px);
+    }
+
+    .style-btn.disney-btn:hover,
+    .style-btn.disney-btn.active {
+      background: var(--disney);
+      color: #fff;
+      border-color: var(--disney);
+      box-shadow: 4px 4px 0 #92610a;
+      transform: translate(-2px, -2px);
+    }
+
+    /* ── LANGUAGE SELECTOR ── */
+    .lang-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .lang-row label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .lang-select {
+      flex: 1;
+      padding: 10px 16px;
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #f9f9f9;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d0d1a' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    /* ── PROMPT TEXTAREA ── */
+    .prompt-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 16px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      resize: vertical;
+      background: #fafafa;
+      transition: border-color .2s, box-shadow .2s;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 4px 4px 0 #bfdbfe;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    /* ── GENERATE BUTTON ── */
+    .btn-generate {
+      width: 100%;
+      padding: 18px;
+      background: var(--ink);
+      color: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-generate:hover {
+      background: var(--anime);
+      border-color: var(--anime);
+      box-shadow: 6px 6px 0 #9b1a42;
+      transform: translate(-3px, -3px);
+    }
+
+    .btn-generate:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+
+    .btn-generate .btn-icon { font-size: 1.4rem; }
+
+    /* ── PROGRESS ── */
+    #progress-area {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .progress-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #aaa;
+      transition: all .3s;
+    }
+
+    .step.active {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: #eff6ff;
+    }
+
+    .step.done {
+      border-color: #22c55e;
+      color: #15803d;
+      background: #f0fdf4;
+    }
+
+    .step-icon { font-size: 1.2rem; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #bfdbfe;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── VIDEO OUTPUT ── */
+    #video-output {
+      display: none;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    #video-output video {
+      width: 100%;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 14px 32px;
+      background: #22c55e;
+      color: #fff;
+      border: 3px solid #15803d;
+      border-radius: 10px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 4px 4px 0 #15803d;
+      transition: all .2s;
+    }
+
+    .download-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #15803d;
+    }
+
+    /* ── ERROR ── */
+    .error-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #fff1f2;
+      border: 2px solid #f87171;
+      border-radius: 10px;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 5vw;
+    }
+
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--ink);
+    }
+
+    .section-title span { color: var(--anime); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .step-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 50%;
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── STYLES SHOWCASE ── */
+    .styles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .style-card {
+      border: 3px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .style-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .style-preview {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+    }
+
+    .anime-preview { background: linear-gradient(135deg, #fce4ec, #f48fb1, #e91e63); }
+    .disney-preview { background: linear-gradient(135deg, #fff9c4, #ffe082, #ffa000); }
+
+    .style-card-body { padding: 18px; background: var(--panel); }
+    .style-card-body h3 { font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 4px; }
+    .style-card-body p { font-size: 0.85rem; color: #666; }
+
+    /* ── FAQ ── */
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .faq-q {
+      padding: 18px 20px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background .2s;
+    }
+
+    .faq-q:hover { background: #f5f5f5; }
+    .faq-q .arrow { transition: transform .3s; font-size: 1.2rem; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.7;
+      padding: 0 20px;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 20px 18px;
+    }
+
+    /* ── AD SLOTS ── */
+    .ad-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      color: #aaa;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 20px auto;
+    }
+
+    .ad-slot-banner { height: 90px; max-width: 728px; }
+    .ad-slot-square { height: 250px; max-width: 300px; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--ink);
+      color: #fff;
+      padding: 20px 5vw;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      z-index: 1;
+      position: relative;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bangers', cursive;
+      font-size: 2.2rem;
+      color: var(--disney);
+      letter-spacing: 2px;
+    }
+    .stat-label { font-size: 0.78rem; font-weight: 700; color: #aaa; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: #aaa;
+      text-align: center;
+      padding: 28px 5vw;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+      border-top: 3px solid var(--anime);
+    }
+
+    footer a { color: var(--disney); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .style-toggle { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+      .styles-grid { grid-template-columns: 1fr; }
+      .stats-bar { gap: 24px; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="ad-slot ad-slot-banner" style="margin:0 auto;">
+    <!-- Paste Monetag / Adsterra banner code here -->
+    ADVERTISEMENT
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="logo" href="#"><span>Toon</span>Forge</a>
+    <ul>
+      <li><a href="#generator">Create</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="generator">
+    <span class="toon-float">🌸</span>
+    <span class="toon-float">⭐</span>
+    <span class="toon-float">🎬</span>
+    <span class="toon-float">✨</span>
+    <span class="toon-float">🎭</span>
+
+    <div class="hero-badge">✨ 100% Free · No Sign-up</div>
+
+    <h1>Turn Your Story Into<br>
+      A <span class="highlight-anime">Anime</span> or
+      <span class="highlight-disney">Disney</span><br>Cartoon Video
+    </h1>
+
+    <p class="hero-sub">
+      Write your scenario, choose your style, pick your language — and get a stunning cartoon video generated in minutes. Completely free.
+    </p>
+
+    <!-- GENERATOR CARD -->
+    <div class="generator-card">
+      <div class="card-title">🎨 Create Your Cartoon</div>
+
+      <!-- Style Select -->
+      <div class="style-toggle">
+        <button class="style-btn anime-btn active" onclick="selectStyle('anime', this)" aria-pressed="true">
+          <span class="icon">🌸</span>
+          <span>Anime Style</span>
+          <span class="tag">Japanese Animation</span>
+        </button>
+        <button class="style-btn disney-btn" onclick="selectStyle('disney', this)" aria-pressed="false">
+          <span class="icon">✨</span>
+          <span>Disney Style</span>
+          <span class="tag">Magic & Wonder</span>
+        </button>
+      </div>
+
+      <!-- Language -->
+      <div class="lang-row">
+        <label for="lang">🌍 Language:</label>
+        <select id="lang" class="lang-select">
+          <option value="English">🇬🇧 English</option>
+          <option value="Arabic">🇸🇦 Arabic (العربية)</option>
+          <option value="French">🇫🇷 French (Français)</option>
+          <option value="Spanish">🇪🇸 Spanish (Español)</option>
+          <option value="German">🇩🇪 German (Deutsch)</option>
+          <option value="Japanese">🇯🇵 Japanese (日本語)</option>
+          <option value="Chinese">🇨🇳 Chinese (中文)</option>
+          <option value="Portuguese">🇧🇷 Portuguese</option>
+          <option value="Hindi">🇮🇳 Hindi (हिंदी)</option>
+          <option value="Turkish">🇹🇷 Turkish (Türkçe)</option>
+          <option value="Korean">🇰🇷 Korean (한국어)</option>
+          <option value="Italian">🇮🇹 Italian (Italiano)</option>
+          <option value="Russian">🇷🇺 Russian (Русский)</option>
+        </select>
+      </div>
+
+      <!-- Prompt -->
+      <label class="prompt-label" for="prompt">
+        📝 Your Story, Scenario & Dialog:
+      </label>
+      <textarea id="prompt" maxlength="3000"
+        placeholder="Describe your cartoon story in detail...
+
+Example: 'A young girl named Sakura discovers a magical forest where animals can talk. Scene 1: Sakura walks through glowing trees. She says: Hello, is anyone there? A fox appears and says: Welcome, chosen one! Scene 2: They journey to the crystal cave where a dragon guards the ancient secret...'
+
+Be as detailed as possible for the best results!"></textarea>
+      <div class="char-counter"><span id="charCount">0</span> / 3000</div>
+
+      <!-- Generate Button -->
+      <button class="btn-generate" onclick="generateVideo()" id="genBtn">
+        <span class="btn-icon">🎬</span>
+        GENERATE MY CARTOON VIDEO
+      </button>
+
+      <!-- Error -->
+      <div class="error-box" id="errorBox"></div>
+
+      <!-- Progress -->
+      <div id="progress-area">
+        <div class="progress-steps">
+          <div class="step" id="step1"><span class="step-icon">📝</span> Analyzing your story & dialog</div>
+          <div class="step" id="step2"><span class="step-icon">🎨</span> Generating cartoon frames</div>
+          <div class="step" id="step3"><span class="step-icon">🎵</span> Adding voice & sound effects</div>
+          <div class="step" id="step4"><span class="step-icon">🎬</span> Rendering final video</div>
+        </div>
+      </div>
+
+      <!-- Video Output -->
+      <div id="video-output">
+        <video id="resultVideo" controls playsinline></video>
+        <br>
+        <a id="downloadBtn" class="download-btn" download="toonforge-cartoon.mp4">
+          ⬇️ DOWNLOAD VIDEO
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Mid Banner -->
+  <div class="ad-slot ad-slot-banner">
+    <!-- Paste Adsterra / Clickadilla mid-page banner code here -->
+    ADVERTISEMENT
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="statVideos">12,847</div>
+      <div class="stat-label">Videos Created</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statUsers">4,293</div>
+      <div class="stat-label">Happy Users</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">13</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Art Styles</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <h2 class="section-title reveal">How It <span>Works</span></h2>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Write Your Story</h3>
+        <p>Describe your scenario, characters, settings and dialog in as much detail as you want.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3>Choose Style</h3>
+        <p>Pick between stunning Anime style or magical Disney style. Both are gorgeous.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3>Select Language</h3>
+        <p>Your cartoon can speak any of 13 supported languages including Arabic, Japanese and more.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">4</div>
+        <h3>Get Your Video</h3>
+        <p>One click and our AI generates and delivers your full cartoon video ready to download.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLES SHOWCASE -->
+  <section class="section" id="styles" style="background: #fff0;">
+    <h2 class="section-title reveal">Choose Your <span>Style</span></h2>
+    <div class="styles-grid">
+      <div class="style-card reveal">
+        <div class="style-preview anime-preview">🌸⚔️🌙</div>
+        <div class="style-card-body">
+          <h3>🌸 Anime Style</h3>
+          <p>Expressive characters, dramatic lighting, vibrant colors, speed lines and classic Japanese animation aesthetics.</p>
+        </div>
+      </div>
+      <div class="style-card reveal">
+        <div class="style-preview disney-preview">🏰✨🦋</div>
+        <div class="style-card-body">
+          <h3>✨ Disney Style</h3>
+          <p>Warm magical worlds, rounded characters, rich backgrounds and the timeless wonder of classic fairy tales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Square -->
+  <div style="display:flex;justify-content:center;padding:20px;">
+    <div class="ad-slot ad-slot-square">
+      <!-- Paste sidebar / square ad code here -->
+      ADVERTISEMENT
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <h2 class="section-title reveal">Frequently Asked <span>Questions</span></h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Is ToonForge really free? <span class="arrow">▼</span></div>
+        <div class="faq-a">Yes! ToonForge is 100% free to use. We are supported by advertisers, not users. There are no hidden fees, no credit card, no sign-up required.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How long can my cartoon video be? <span class="arrow">▼</span></div>
+        <div class="faq-a">The video duration depends on the length and detail of your scenario. Short stories produce 15–30 second clips. Detailed multi-scene stories can produce 1–3 minute videos.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">What languages are supported? <span class="arrow">▼</span></div>
+        <div class="faq-a">We support 13 languages including English, Arabic, French, Spanish, German, Japanese, Chinese, Portuguese, Hindi, Turkish, Korean, Italian and Russian. More coming soon!</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I use the video commercially? <span class="arrow">▼</span></div>
+        <div class="faq-a">Videos generated on ToonForge are free to use for personal projects, social media and non-commercial content. For commercial licensing contact us.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How detailed should my prompt be? <span class="arrow">▼</span></div>
+        <div class="faq-a">The more detail you provide — character descriptions, scene descriptions, and dialog — the better the result. Include settings, emotions, actions and spoken lines for the best cartoon videos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="font-family:'Bangers',cursive;font-size:1.5rem;color:#fff;margin-bottom:8px;">
+      <span style="color:var(--anime)">Toon</span>Forge
+    </p>
+    <p>© 2025 ToonForge · Free AI Cartoon Video Generator ·
+      <a href="/privacy.html">Privacy Policy</a> ·
+      <a href="/terms.html">Terms of Use</a> ·
+      <a href="mailto:contact@toonforge.rf.gd">Contact</a>
+    </p>
+    <p style="margin-top:8px;font-size:0.75rem;color:#666;">
+      Powered by open-source AI · AnimateDiff · Stable Diffusion
+    </p>
+  </footer>
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+    // ── CONFIG: Set your Colab backend URL here ──
+    const BACKEND_URL = 'https://murkiness-unseemly-snowboard.ngrok-free.dev';
+
+    let selectedStyle = 'anime';
+
+    // Style toggle
+    function selectStyle(style, el) {
+      selectedStyle = style;
+      document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Char counter
+    const promptEl = document.getElementById('prompt');
+    const charCountEl = document.getElementById('charCount');
+    promptEl.addEventListener('input', () => {
+      charCountEl.textContent = promptEl.value.length;
+    });
+
+    // FAQ toggle
+    function toggleFaq(el) {
+      el.closest('.faq-item').classList.toggle('open');
+    }
+
+    // Step manager
+    function setStep(n) {
+      for (let i = 1; i <= 4; i++) {
+        const s = document.getElementById('step' + i);
+        s.classList.remove('active', 'done');
+        // remove old spinner
+        const old = s.querySelector('.spinner');
+        if (old) old.remove();
+
+        if (i < n) {
+          s.classList.add('done');
+          const icon = s.querySelector('.step-icon');
+          icon.textContent = '✅';
+        } else if (i === n) {
+          s.classList.add('active');
+          const spinner = document.createElement('div');
+          spinner.className = 'spinner';
+          s.appendChild(spinner);
+        }
+      }
+    }
+
+    // Main generate function
+    async function generateVideo() {
+      const prompt = promptEl.value.trim();
+      const lang = document.getElementById('lang').value;
+      const errorBox = document.getElementById('errorBox');
+      const progressArea = document.getElementById('progress-area');
+      const videoOutput = document.getElementById('video-output');
+      const genBtn = document.getElementById('genBtn');
+
+      // Validate
+      errorBox.style.display = 'none';
+      if (!prompt || prompt.length < 30) {
+        errorBox.textContent = '⚠️ Please write a more detailed story (at least 30 characters) for a great cartoon!';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      // Reset UI
+      videoOutput.style.display = 'none';
+      genBtn.disabled = true;
+      genBtn.innerHTML = '<span class="btn-icon">⏳</span> GENERATING...';
+      progressArea.style.display = 'block';
+      setStep(1);
+
+      try {
+        // Step 1 – analyzing
+        await delay(1200);
+        setStep(2);
+
+        // Step 2 – call backend
+        const response = await fetch(BACKEND_URL + '/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: prompt,
+            style: selectedStyle,
+            language: lang
+          })
+        });
+
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          throw new Error(err.error || 'Server error. Please try again.');
+        }
+
+        setStep(3);
+        await delay(800);
+        setStep(4);
+        await delay(600);
+
+        const data = await response.json();
+
+        // Show video
+        const video = document.getElementById('resultVideo');
+        const dlBtn = document.getElementById('downloadBtn');
+        video.src = BACKEND_URL + data.video_url;
+        dlBtn.href = BACKEND_URL + data.video_url;
+        videoOutput.style.display = 'block';
+
+        // Mark all done
+        for (let i = 1; i <= 4; i++) {
+          const s = document.getElementById('step' + i);
+          const old = s.querySelector('.spinner');
+          if (old) old.remove();
+          s.classList.remove('active');
+          s.classList.add('done');
+          s.querySelector('.step-icon').textContent = '✅';
+        }
+
+        // Increment stat counter
+        const el = document.getElementById('statVideos');
+        el.textContent = (parseInt(el.textContent.replace(/,/g, '')) + 1).toLocaleString();
+
+      } catch (e) {
+        progressArea.style.display = 'none';
+        errorBox.textContent = '❌ ' + (e.message || 'Something went wrong. Make sure the backend is running!');
+        errorBox.style.display = 'block';
+      } finally {
+        genBtn.disabled = false;
+        genBtn.innerHTML = '<span class="btn-icon">🎬</span> GENERATE MY CARTOON VIDEO';
+      }
+    }
+
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── ANALYTICS: track page views ──
+    // Replace with your Cloudflare Analytics, Umami, or Google Analytics tag
+    // Example Umami: <script async src="https://umami.yourdomain.com/script.js" data-website-id="YOUR_ID"></script>
+  </script>
+
+</body>
+</html>

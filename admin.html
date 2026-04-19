@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToonForge – Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#0d0d1a; --anime:#e63f6f; --disney:#f59e0b; --accent:#3b82f6; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Nunito',sans-serif; background:#0d0d1a; color:#f0f0f0; min-height:100vh; padding:32px 5vw; }
+    h1 { font-family:'Bangers',cursive; font-size:2.5rem; letter-spacing:3px; color:var(--anime); margin-bottom:4px; }
+    .subtitle { color:#888; font-size:0.9rem; margin-bottom:32px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:32px; }
+    .card {
+      background:#161625;
+      border:2px solid #2a2a40;
+      border-radius:14px;
+      padding:24px 20px;
+      text-align:center;
+    }
+    .card-num { font-family:'Bangers',cursive; font-size:3rem; color:var(--disney); }
+    .card-label { font-size:0.8rem; color:#888; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+
+    .panel { background:#161625; border:2px solid #2a2a40; border-radius:14px; padding:24px; margin-bottom:24px; }
+    .panel h2 { font-family:'Bangers',cursive; font-size:1.4rem; color:#fff; margin-bottom:16px; letter-spacing:2px; }
+
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; font-size:0.75rem; color:#666; letter-spacing:2px; text-transform:uppercase; padding:8px 12px; border-bottom:1px solid #2a2a40; }
+    td { padding:10px 12px; font-size:0.9rem; border-bottom:1px solid #1a1a2e; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#1e1e32; }
+
+    .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:0.75rem; font-weight:700; }
+    .badge-anime { background:#e63f6f22; color:var(--anime); border:1px solid var(--anime); }
+    .badge-disney { background:#f59e0b22; color:var(--disney); border:1px solid var(--disney); }
+
+    .btn-refresh {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 24px; background:var(--anime); color:#fff;
+      border:none; border-radius:8px; font-family:'Bangers',cursive;
+      font-size:1.1rem; letter-spacing:2px; cursor:pointer;
+      margin-bottom:24px;
+    }
+    .btn-refresh:hover { background:#c42d56; }
+
+    #status { font-size:0.85rem; color:#888; }
+    .live { color:#22c55e; }
+    .offline { color:#f87171; }
+
+    .config-box {
+      background:#0d0d1a; border:2px solid #2a2a40; border-radius:10px;
+      padding:16px; margin-bottom:20px;
+    }
+    .config-box label { font-size:0.8rem; color:#888; display:block; margin-bottom:6px; }
+    .config-box input {
+      width:100%; padding:10px 14px; background:#161625; border:2px solid #2a2a40;
+      border-radius:8px; color:#fff; font-family:'Nunito',sans-serif;
+      font-size:0.9rem;
+    }
+    .config-box input:focus { outline:none; border-color:var(--accent); }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 ToonForge Dashboard</h1>
+  <p class="subtitle">Admin panel — do not share this URL</p>
+
+  <div class="config-box">
+    <label>Backend URL (your Colab ngrok URL)</label>
+    <input type="text" id="backendInput" placeholder="https://xxxx.ngrok-free.app" />
+  </div>
+
+  <button class="btn-refresh" onclick="loadStats()">🔄 Refresh Stats</button>
+  <span id="status">Not connected</span>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-num" id="dTotalVideos">–</div>
+      <div class="card-label">Total Videos</div>
+    </div>
+    <div class="card">
+      <div class="card-num" id="dUniqueVisitors">–</div>
+      <div class="card-label">Unique IPs</div>
+    </div>
+    <div class="card">
+      <div class="card-num" id="dGpuStatus">–</div>
+      <div class="card-label">GPU Status</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📊 Visitor IPs</h2>
+    <table>
+      <thead><tr><th>IP Address</th><th>Requests</th></tr></thead>
+      <tbody id="visitorTable"><tr><td colspan="2" style="color:#666;text-align:center;">No data loaded</td></tr></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function loadStats() {
+      const url = document.getElementById('backendInput').value.trim();
+      if (!url) { alert('Enter your backend URL first'); return; }
+
+      document.getElementById('status').textContent = 'Loading...';
+      document.getElementById('status').className = '';
+
+      try {
+        const [statsRes, healthRes] = await Promise.all([
+          fetch(url + '/stats'),
+          fetch(url + '/health')
+        ]);
+
+        const stats = await statsRes.json();
+        const health = await healthRes.json();
+
+        document.getElementById('dTotalVideos').textContent = stats.total_videos || 0;
+        document.getElementById('dUniqueVisitors').textContent = Object.keys(stats.visitors || {}).length;
+        document.getElementById('dGpuStatus').textContent = health.gpu ? '✅ ON' : '❌ OFF';
+        document.getElementById('status').textContent = '● Live';
+        document.getElementById('status').className = 'live';
+
+        // Visitor table
+        const visitors = Object.entries(stats.visitors || {})
+          .sort((a, b) => b[1] - a[1]);
+
+        const tbody = document.getElementById('visitorTable');
+        if (visitors.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="2" style="color:#666;text-align:center;">No visitors yet</td></tr>';
+        } else {
+          tbody.innerHTML = visitors.map(([ip, count]) =>
+            `<tr><td>${ip}</td><td>${count}</td></tr>`
+          ).join('');
+        }
+
+      } catch (e) {
+        document.getElementById('status').textContent = '● Offline / Cannot connect';
+        document.getElementById('status').className = 'offline';
+      }
+    }
+  </script>
+
+</body>
+</html>
